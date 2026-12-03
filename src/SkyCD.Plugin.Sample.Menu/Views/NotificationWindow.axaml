@@ -12,8 +12,9 @@
                    HorizontalAlignment="Center"
                    FontSize="{DynamicResource SkyFontSecondary}" />
         <Button Content="_OK"
-                HorizontalAlignment="Center"
-                MinWidth="75"
+                HorizontalAlignment="Right"
+                HorizontalContentAlignment="Center"
+                MinWidth="90"
                 Click="OnOkClicked" />
     </StackPanel>
 </Window>
