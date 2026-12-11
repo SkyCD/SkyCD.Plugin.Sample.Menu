@@ -1,0 +1,7 @@
+exceptions:
+  sky_cd:
+    plugin:
+      sample:
+        menu:
+          exceptions:
+            sample_menu_desktop_required_exception: "Jei norite naudoti šią pavyzdinę meniu komandą, atverkite „SkyCD“ darbalaukio programoje."

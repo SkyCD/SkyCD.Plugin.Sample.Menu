@@ -1,0 +1,7 @@
+exceptions:
+  sky_cd:
+    plugin:
+      sample:
+        menu:
+          exceptions:
+            sample_menu_desktop_required_exception: "Open SkyCD in the desktop app to use this sample menu command."
