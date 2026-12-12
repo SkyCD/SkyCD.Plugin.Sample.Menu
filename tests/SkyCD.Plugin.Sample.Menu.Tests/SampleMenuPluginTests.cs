@@ -1,6 +1,9 @@
+using System.Reflection;
 using System.Threading.Tasks;
 using SkyCD.SDK.Capabilities.Menu;
-using SkyCD.Testing;
+using SkyCD.SDK.Localization;
+using SkyCD.Plugin.Sample.Menu.Exceptions;
+using SkyCD.SDK.Lifecycle;
 using Xunit;
 
 namespace SkyCD.Plugin.Sample.Menu.Tests;
@@ -10,16 +13,17 @@ public sealed class SampleMenuPluginTests
     [Fact]
     public void AssemblyDeclaresMenuCapability()
     {
-        var metadata = PluginAssemblyMetadata.Inspect(typeof(SampleMenuPlugin).Assembly);
+        var capability = typeof(SampleMenuPlugin);
+        var identity = capability.Assembly.GetCustomAttribute<PluginIdAttribute>();
 
-        Assert.Equal("SkyCD.Plugin.Sample.Menu", metadata.Id);
-        Assert.Contains(typeof(SampleMenuPlugin), metadata.CapabilityTypes);
+        Assert.Equal("SkyCD.Plugin.Sample.Menu", identity?.Id);
+        Assert.True(typeof(IMenuPluginCapability).IsAssignableFrom(capability));
     }
 
     [Fact]
     public void ContributesExampleCommandToToolsMenu()
     {
-        var contribution = Assert.Single(new SampleMenuPlugin().GetMenuContributions());
+        var contribution = Assert.Single(new SampleMenuPlugin(new RecordingTranslationRegistry()).GetMenuContributions());
 
         Assert.Equal("sample.menu.example", contribution.CommandId);
         Assert.Equal("Example", contribution.Title);
@@ -30,8 +34,31 @@ public sealed class SampleMenuPluginTests
     [Fact]
     public async Task UnknownCommandCompletesWithoutOpeningWindow()
     {
-        var plugin = new SampleMenuPlugin();
+        var plugin = new SampleMenuPlugin(new RecordingTranslationRegistry());
 
         await plugin.ExecuteMenuCommandAsync("unknown.command", new MenuCommandContext());
+    }
+
+    [Fact]
+    public async Task ExampleCommandWithoutDesktopReturnsATranslatableError()
+    {
+        Assert.Single(typeof(SampleMenuPlugin).GetConstructors());
+        var registry = new RecordingTranslationRegistry();
+        var plugin = new SampleMenuPlugin(registry);
+
+        var exception = await Assert.ThrowsAsync<SampleMenuDesktopRequiredException>(() =>
+            plugin.ExecuteMenuCommandAsync("sample.menu.example", new MenuCommandContext()));
+
+        var key = ExceptionTranslationKey.FromType(exception.GetType()).Split('.')[^1];
+        var catalog = Assert.IsType<EmbeddedTranslationCatalog>(registry.Catalog);
+        Assert.Contains($"{key}: \"Open SkyCD", catalog.GetCatalog("en"));
+        Assert.Contains($"{key}: \"Jei norite", catalog.GetCatalog("lt"));
+    }
+
+    private sealed class RecordingTranslationRegistry : ITranslationRegistry
+    {
+        public EmbeddedTranslationCatalog? Catalog { get; private set; }
+
+        public void RegisterCatalog(EmbeddedTranslationCatalog catalog) => Catalog = catalog;
     }
 }

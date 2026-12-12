@@ -6,12 +6,21 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using SkyCD.SDK.Capabilities.Menu;
+using SkyCD.SDK.Localization;
+using SkyCD.Plugin.Sample.Menu.Exceptions;
 using SkyCD.Plugin.Sample.Menu.Views;
 
 namespace SkyCD.Plugin.Sample.Menu;
 
 public sealed class SampleMenuPlugin : IMenuPluginCapability
 {
+    public SampleMenuPlugin(ITranslationRegistry registry)
+    {
+        ArgumentNullException.ThrowIfNull(registry);
+        registry.RegisterCatalog(new EmbeddedTranslationCatalog(typeof(SampleMenuPlugin).Assembly,
+            "SkyCD.Plugin.Sample.Menu.Translations."));
+    }
+
     public IReadOnlyCollection<MenuContribution> GetMenuContributions() =>
     [
         new("sample.menu.example", "Example", "Tools", Order: 100)
@@ -25,10 +34,14 @@ public sealed class SampleMenuPlugin : IMenuPluginCapability
             return Task.CompletedTask;
         }
 
-        var lifetime = Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime;
+        if (Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime lifetime)
+        {
+            return Task.FromException(new SampleMenuDesktopRequiredException());
+        }
+
         var dialog = new NotificationWindow(
             "did you thought that this sample plugin can do something useful? \U0001F609");
-        if (lifetime?.MainWindow is not null)
+        if (lifetime.MainWindow is not null)
         {
             dialog.ShowDialog(lifetime.MainWindow);
         }
