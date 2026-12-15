@@ -1,9 +1,10 @@
+using SkyCD.SDK.Services;
 using System.Reflection;
 using System.Threading.Tasks;
 using SkyCD.SDK.Capabilities.Menu;
 using SkyCD.SDK.Localization;
 using SkyCD.Plugin.Sample.Menu.Exceptions;
-using SkyCD.SDK.Lifecycle;
+using SkyCD.SDK.Attributes;
 using Xunit;
 
 namespace SkyCD.Plugin.Sample.Menu.Tests;
@@ -55,10 +56,17 @@ public sealed class SampleMenuPluginTests
         Assert.Contains($"{key}: \"Jei norite", catalog.GetCatalog("lt"));
     }
 
-    private sealed class RecordingTranslationRegistry : ITranslationRegistry
+    private sealed class RecordingTranslationRegistry : ITranslationService
     {
         public EmbeddedTranslationCatalog? Catalog { get; private set; }
 
         public void RegisterCatalog(EmbeddedTranslationCatalog catalog) => Catalog = catalog;
+
+        public System.Collections.Generic.IReadOnlyList<SkyCD.SDK.Capabilities.AutoTranslation.ConfiguredAutomaticTranslator>
+            ConfiguredAutomaticTranslators => [];
+
+        public System.Threading.Tasks.Task<string> DoAutomaticTranslatationAsync(string serviceId, string text,
+            string? langFrom, string langTo, System.Threading.CancellationToken cancellationToken = default)
+            => throw new System.NotSupportedException();
     }
 }
