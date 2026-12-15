@@ -1,3 +1,4 @@
+using SkyCD.SDK.Services;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -14,7 +15,7 @@ namespace SkyCD.Plugin.Sample.Menu;
 
 public sealed class SampleMenuPlugin : IMenuPluginCapability
 {
-    public SampleMenuPlugin(ITranslationRegistry registry)
+    public SampleMenuPlugin(ITranslationService registry)
     {
         ArgumentNullException.ThrowIfNull(registry);
         registry.RegisterCatalog(new EmbeddedTranslationCatalog(typeof(SampleMenuPlugin).Assembly,
