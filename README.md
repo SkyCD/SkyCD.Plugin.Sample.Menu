@@ -51,5 +51,3 @@ translations as example material for your own plugins.
 - Build and test:
   `dotnet build src/SkyCD.Plugin.Sample.Menu/SkyCD.Plugin.Sample.Menu.csproj -c Release` and
   `dotnet test tests/SkyCD.Plugin.Sample.Menu.Tests/SkyCD.Plugin.Sample.Menu.Tests.csproj -c Release`.
-
-Licensed under BSD-2-Clause. See LICENSE.
