@@ -24,7 +24,7 @@ public sealed class SampleMenuPluginTests
     [Fact]
     public void ContributesExampleCommandToToolsMenu()
     {
-        var contribution = Assert.Single(new SampleMenuPlugin(new RecordingTranslationRegistry()).GetMenuContributions());
+        var contribution = Assert.Single(new SampleMenuPlugin(new RecordingTranslationRegistry()).MenuContributions);
 
         Assert.Equal("sample.menu.example", contribution.CommandId);
         Assert.Equal("Example", contribution.Title);

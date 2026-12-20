@@ -22,7 +22,7 @@ public sealed class SampleMenuPlugin : IMenuPluginCapability
             "SkyCD.Plugin.Sample.Menu.Translations."));
     }
 
-    public IReadOnlyCollection<MenuContribution> GetMenuContributions() =>
+    public IReadOnlyCollection<MenuContribution> MenuContributions =>
     [
         new("sample.menu.example", "Example", "Tools", Order: 100)
     ];
