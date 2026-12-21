@@ -1,7 +1,7 @@
 using System.Linq;
-using SkyCD.SDK.Models;
+
 using SkyCD.Plugin.Sample.Menu.Models;
-using SkyCD.SDK.Services;
+using SkyCD.SDK.Localization;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -9,8 +9,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using SkyCD.SDK.Capabilities.Menu;
-using SkyCD.SDK.Localization;
+using SkyCD.SDK.UI.Menu;
 using SkyCD.Plugin.Sample.Menu.Exceptions;
 using SkyCD.Plugin.Sample.Menu.Views;
 
