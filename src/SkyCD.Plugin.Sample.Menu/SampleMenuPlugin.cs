@@ -1,3 +1,6 @@
+using System.Linq;
+using SkyCD.SDK.Models;
+using SkyCD.Plugin.Sample.Menu.Models;
 using SkyCD.SDK.Services;
 using System;
 using System.Collections.Generic;
@@ -22,19 +25,14 @@ public sealed class SampleMenuPlugin : IMenuPluginCapability
             "SkyCD.Plugin.Sample.Menu.Translations."));
     }
 
-    public IReadOnlyCollection<MenuContribution> MenuContributions =>
+    public IReadOnlyCollection<IPositionedMenuItem> MenuContributions =>
     [
-        new("sample.menu.example", "Example", "Tools", Order: 100)
+        new PluginMenuItem("sample.menu.example", "Example", "Tools", Order: 100) { Run = (_, _, token) => ExecuteAsync(token) }
     ];
 
-    public Task ExecuteMenuCommandAsync(string commandId, MenuCommandContext context,
-        CancellationToken cancellationToken = default)
+    private static Task ExecuteAsync(CancellationToken cancellationToken)
     {
-        if (!commandId.Equals("sample.menu.example", StringComparison.OrdinalIgnoreCase))
-        {
-            return Task.CompletedTask;
-        }
-
+        cancellationToken.ThrowIfCancellationRequested();
         if (Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime lifetime)
         {
             return Task.FromException(new SampleMenuDesktopRequiredException());

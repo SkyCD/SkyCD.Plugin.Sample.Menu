@@ -37,7 +37,7 @@ public sealed class SampleMenuPluginTests
     {
         var plugin = new SampleMenuPlugin(new RecordingTranslationRegistry());
 
-        await plugin.ExecuteMenuCommandAsync("unknown.command", new MenuCommandContext());
+        Assert.DoesNotContain(plugin.MenuContributions, item => item.CommandId == "unknown.command");
     }
 
     [Fact]
@@ -48,7 +48,7 @@ public sealed class SampleMenuPluginTests
         var plugin = new SampleMenuPlugin(registry);
 
         var exception = await Assert.ThrowsAsync<SampleMenuDesktopRequiredException>(() =>
-            plugin.ExecuteMenuCommandAsync("sample.menu.example", new MenuCommandContext()));
+            Assert.Single(plugin.MenuContributions).ExecuteAsync(new MenuTestCatalog()));
 
         var key = ExceptionTranslationKey.FromType(exception.GetType()).Split('.')[^1];
         var catalog = Assert.IsType<EmbeddedTranslationCatalog>(registry.Catalog);
