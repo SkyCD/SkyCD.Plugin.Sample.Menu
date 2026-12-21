@@ -1,8 +1,7 @@
-using SkyCD.SDK.Services;
+using SkyCD.SDK.Localization;
 using System.Reflection;
 using System.Threading.Tasks;
-using SkyCD.SDK.Capabilities.Menu;
-using SkyCD.SDK.Localization;
+using SkyCD.SDK.UI.Menu;
 using SkyCD.Plugin.Sample.Menu.Exceptions;
 using SkyCD.SDK.Attributes;
 using Xunit;
@@ -62,7 +61,7 @@ public sealed class SampleMenuPluginTests
 
         public void RegisterCatalog(EmbeddedTranslationCatalog catalog) => Catalog = catalog;
 
-        public System.Collections.Generic.IReadOnlyList<SkyCD.SDK.Capabilities.AutoTranslation.ConfiguredAutomaticTranslator>
+        public System.Collections.Generic.IReadOnlyList<SkyCD.SDK.Localization.AutomaticTranslation.ConfiguredAutomaticTranslator>
             ConfiguredAutomaticTranslators => [];
 
         public System.Threading.Tasks.Task<string> DoAutomaticTranslatationAsync(string serviceId, string text,
